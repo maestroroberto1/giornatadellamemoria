@@ -36,6 +36,12 @@
 
         .section-card { transition: all 0.3s ease; }
         .section-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
     </style>
 </head>
 <body>
@@ -67,12 +73,12 @@
         </div>
     </div>
 
-    <!-- Hero -->
-    <header class="bg-slate-800 text-white py-24 px-4 text-center">
+    <!-- Hero con Immagine di Sfondo -->
+    <header class="hero-gradient text-white py-32 px-4 text-center">
         <div class="max-w-3xl mx-auto">
-            <h1 class="text-5xl md:text-7xl mb-6 font-bold">La Memoria è un dovere.</h1>
-            <p class="text-xl text-slate-400 leading-relaxed mb-10">Percorsi interattivi per non dimenticare e costruire il futuro.</p>
-            <a href="#storia" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-full transition font-bold shadow-xl inline-block">Inizia il percorso</a>
+            <h1 class="text-5xl md:text-7xl mb-6 font-bold italic">La Memoria è un dovere.</h1>
+            <p class="text-xl text-slate-300 leading-relaxed mb-10">Percorsi interattivi per non dimenticare e costruire un futuro di consapevolezza.</p>
+            <a href="#storia" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-full transition font-bold shadow-xl inline-block uppercase tracking-widest text-sm">Inizia il percorso</a>
         </div>
     </header>
 
@@ -107,7 +113,7 @@
             </div>
         </section>
 
-        <!-- Voci (Sezione aggiornata con link funzionanti) -->
+        <!-- Voci -->
         <section id="voci" class="mb-24 scroll-mt-24">
             <div class="flex items-center space-x-4 mb-10">
                 <div class="bg-rose-500 p-3 rounded-2xl text-white shadow-lg">
@@ -134,7 +140,7 @@
                 </div>
                 <!-- Anna Frank -->
                 <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 section-card flex flex-col">
-                    <h3 class="text-20 font-bold mb-3 text-rose-600">Anna Frank</h3>
+                    <h3 class="text-2xl font-bold mb-3 text-rose-600">Anna Frank</h3>
                     <p class="text-slate-600 mb-6 flex-grow">Attraverso il suo diario, ha dato un volto e una voce ai milioni di bambini a cui è stato negato il futuro.</p>
                     <button onclick="openInfo('frank')" class="text-rose-600 font-bold hover:underline inline-flex items-center">
                         Leggi di più <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
@@ -208,7 +214,6 @@
 
     <!-- LOGICA JAVASCRIPT -->
     <script>
-        // Database dei contenuti per i modali
         const testimoni = {
             segre: {
                 titolo: "Liliana Segre",
