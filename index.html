@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memoria Viva - Educazione alla Cittadinanza</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide-react/0.263.1/lucide-react.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
         
@@ -13,6 +12,7 @@
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
             color: #1e293b;
+            scroll-behavior: smooth;
         }
         h1, h2, h3 {
             font-family: 'Playfair Display', serif;
@@ -29,17 +29,43 @@
             transform: translateY(-5px);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
         }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 1.5rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2.5rem;
+            animation: modalIn 0.3s ease-out;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Header / Nav -->
-    <nav class="bg-slate-900 text-white p-4 sticky top-0 z-50">
+    <!-- Navigazione -->
+    <nav class="bg-slate-900 text-white p-4 sticky top-0 z-50 shadow-md">
         <div class="container mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-2">
-                <span class="text-xl font-bold tracking-wider">MEMORIA VIVA</span>
+                <span class="text-xl font-bold tracking-wider uppercase">Memoria Viva</span>
             </div>
-            <div class="hidden md:flex space-x-6 text-sm font-medium uppercase tracking-tighter">
+            <div class="hidden md:flex space-x-6 text-xs font-semibold uppercase tracking-widest">
                 <a href="#storia" class="hover:text-blue-400 transition">Storia</a>
                 <a href="#voci" class="hover:text-blue-400 transition">Voci</a>
                 <a href="#riflessione" class="hover:text-blue-400 transition">Riflessione</a>
@@ -48,168 +74,197 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="bg-slate-800 text-white py-20 px-4 text-center">
-        <div class="max-w-3xl mx-auto fade-in">
-            <h1 class="text-4xl md:text-6xl mb-6">Coltivare la Memoria è un atto civile.</h1>
-            <p class="text-lg text-slate-300 leading-relaxed mb-8">
-                Un percorso interattivo per comprendere il passato, analizzare il presente e costruire un futuro basato sul rispetto e sulla responsabilità.
-            </p>
-            <div class="flex justify-center space-x-4">
-                <a href="#percorso" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full transition font-semibold">Inizia il Percorso</a>
+    <!-- Modale Linea del Tempo -->
+    <div id="timelineModal" class="modal-overlay">
+        <div class="modal-content">
+            <button onclick="closeModal('timelineModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h2 class="text-3xl font-bold mb-8 text-center text-slate-800">Tappe della Memoria</h2>
+            <div class="space-y-6">
+                <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border-l-4 border-blue-500">
+                    <span class="font-bold text-blue-600 shrink-0 text-xl">1933</span>
+                    <div>
+                        <p class="font-bold">Salita al potere del Nazismo</p>
+                        <p class="text-sm text-slate-600">Adolf Hitler diventa Cancelliere in Germania. Inizia la sistematica distruzione della democrazia.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border-l-4 border-blue-500">
+                    <span class="font-bold text-blue-600 shrink-0 text-xl">1938</span>
+                    <div>
+                        <p class="font-bold">Leggi Razziali in Italia</p>
+                        <p class="text-sm text-slate-600">Il regime fascista promulga leggi che discriminano gli ebrei italiani, privandoli del lavoro e della scuola.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border-l-4 border-blue-500">
+                    <span class="font-bold text-blue-600 shrink-0 text-xl">1943</span>
+                    <div>
+                        <p class="font-bold">Occupazione e Deportazione</p>
+                        <p class="text-sm text-slate-600">Dopo l'8 settembre, i nazisti occupano l'Italia e iniziano i rastrellamenti sistematici.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border-l-4 border-blue-500">
+                    <span class="font-bold text-blue-600 shrink-0 text-xl">1945</span>
+                    <div>
+                        <p class="font-bold">27 Gennaio: Liberazione</p>
+                        <p class="text-sm text-slate-600">L'esercito sovietico libera il campo di Auschwitz, rivelando al mondo l'orrore della Shoah.</p>
+                    </div>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="bg-slate-800 text-white py-24 px-4 text-center">
+        <div class="max-w-3xl mx-auto fade-in">
+            <h1 class="text-5xl md:text-7xl mb-6">Coltivare la Memoria è un atto civile.</h1>
+            <p class="text-xl text-slate-300 leading-relaxed mb-10">
+                Strumenti interattivi per la Giornata della Memoria nella Scuola Secondaria.
+            </p>
+            <a href="#percorso" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-full transition font-bold shadow-xl">Entra nel Portale</a>
         </div>
     </header>
 
-    <main class="container mx-auto py-12 px-4" id="percorso">
+    <main class="container mx-auto py-16 px-4" id="percorso">
         
-        <!-- Section 1: Inquadramento Storico -->
-        <section id="storia" class="mb-20">
-            <div class="flex items-center space-x-3 mb-8">
-                <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+        <!-- Storia -->
+        <section id="storia" class="mb-24 scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-10">
+                <div class="bg-blue-600 p-3 rounded-2xl text-white shadow-lg shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 </div>
-                <h2 class="text-3xl font-bold">1. Capire la Storia</h2>
+                <h2 class="text-4xl font-bold">1. Capire la Storia</h2>
             </div>
-            <div class="grid md:grid-cols-2 gap-10 items-center">
-                <div class="space-y-4">
-                    <p class="text-slate-600 leading-relaxed">
-                        Perché il 27 Gennaio? In questa data, nel 1945, i soldati dell'Armata Rossa abbatterono i cancelli del campo di sterminio di Auschwitz. La Shoah non è stato un evento improvviso, ma il risultato di un processo di esclusione durato anni.
-                    </p>
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-blue-500 shadow-sm">
-                        <h4 class="font-bold mb-2">Obiettivo Didattico</h4>
-                        <p class="text-sm text-slate-500 italic">Fornire le coordinate cronologiche e concettuali essenziali per decodificare gli eventi.</p>
-                    </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg text-slate-600">
+                    <p>La storia non è fatta solo di date, ma di scelte umane. Prima dei campi ci furono le parole d'odio, poi le leggi razziali, infine l'indifferenza.</p>
+                    <button onclick="openModal('timelineModal')" class="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-slate-800 transition flex items-center gap-3">
+                        Esplora la Linea del Tempo
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                    </button>
                 </div>
-                <div class="bg-slate-200 aspect-video rounded-xl flex items-center justify-center p-8 text-center border-dashed border-2 border-slate-400">
-                    <div>
-                        <p class="font-bold text-slate-500 mb-2">Infografica Interattiva</p>
-                        <p class="text-sm text-slate-400">Dalle Leggi Razziali (1938) alla Liberazione (1945)</p>
-                        <button class="mt-4 text-sm bg-slate-700 text-white px-4 py-2 rounded hover:bg-slate-600 transition">Esplora la Linea del Tempo</button>
-                    </div>
+                <div class="bg-slate-100 p-8 rounded-[2rem] border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center space-y-4">
+                    <p class="italic text-slate-500 font-medium">"Coloro che non ricordano il passato sono condannati a ripeterlo."</p>
+                    <p class="text-sm font-bold uppercase text-slate-400">George Santayana</p>
                 </div>
             </div>
         </section>
 
-        <!-- Section 2: Le Voci -->
-        <section id="voci" class="mb-20">
-            <div class="flex items-center space-x-3 mb-8">
-                <div class="bg-rose-100 p-2 rounded-lg text-rose-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/><line x1="8" x2="16" y1="22" y2="22"/></svg>
+        <!-- Voci -->
+        <section id="voci" class="mb-24 scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-10">
+                <div class="bg-rose-500 p-3 rounded-2xl text-white shadow-lg shadow-rose-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/><line x1="8" x2="16" y1="22" y2="22"/></svg>
                 </div>
-                <h2 class="text-3xl font-bold">2. Voci della Memoria</h2>
+                <h2 class="text-4xl font-bold">2. Testimoni e Scelte</h2>
             </div>
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Testimonianza 1 -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 section-card">
-                    <h3 class="text-xl font-bold mb-3 italic">"L'Indifferenza"</h3>
-                    <p class="text-slate-600 text-sm mb-4">Focus sulle parole di Liliana Segre: perché il silenzio degli "spettatori" è stato così determinante?</p>
-                    <button class="text-rose-600 font-semibold text-sm flex items-center">Ascolta la storia →</button>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 section-card">
+                    <h3 class="text-2xl font-bold mb-4 italic text-rose-600">L'Indifferenza</h3>
+                    <p class="text-slate-600 mb-6">Liliana Segre ci ricorda che l'indifferenza è stata complice degli stermini.</p>
+                    <button class="text-rose-500 font-bold hover:underline">Approfondisci →</button>
                 </div>
-                <!-- Testimonianza 2 -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 section-card">
-                    <h3 class="text-xl font-bold mb-3">I Giusti</h3>
-                    <p class="text-slate-600 text-sm mb-4">Chi erano coloro che hanno rischiato la vita per salvare gli altri? Esempi di coraggio quotidiano (Gino Bartali, Giorgio Perlasca).</p>
-                    <button class="text-rose-600 font-semibold text-sm flex items-center">Scopri i Giusti →</button>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 section-card">
+                    <h3 class="text-2xl font-bold mb-4 text-rose-600">I Giusti</h3>
+                    <p class="text-slate-600 mb-6">Uomini e donne comuni che hanno scelto di rischiare la vita per salvarne altre.</p>
+                    <button class="text-rose-500 font-bold hover:underline">Approfondisci →</button>
                 </div>
-                <!-- Testimonianza 3 -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 section-card">
-                    <h3 class="text-xl font-bold mb-3">Coetanei di ieri</h3>
-                    <p class="text-slate-600 text-sm mb-4">Diari e lettere di ragazzi e ragazze della vostra età. Cosa sognavano? Cosa hanno scritto?</p>
-                    <button class="text-rose-600 font-semibold text-sm flex items-center">Leggi i diari →</button>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 section-card">
+                    <h3 class="text-2xl font-bold mb-4 text-rose-600">I Diari</h3>
+                    <p class="text-slate-600 mb-6">Le parole dei ragazzi e delle ragazze che hanno vissuto la persecuzione sulla loro pelle.</p>
+                    <button class="text-rose-500 font-bold hover:underline">Approfondisci →</button>
                 </div>
             </div>
         </section>
 
-        <!-- Section 3: Interactive Reflection -->
-        <section id="riflessione" class="mb-20 bg-slate-100 p-8 rounded-3xl">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-3xl font-bold mb-6">3. Micro-Sfida: La Piramide dell'Odio</h2>
-                <p class="text-slate-600 mb-10">L'odio non nasce mai dal nulla. Si costruisce gradino dopo gradino. Prova a riflettere su questi comportamenti quotidiani.</p>
+        <!-- Riflessione Interattiva -->
+        <section id="riflessione" class="mb-24 bg-slate-900 text-white p-12 rounded-[3rem] scroll-mt-24 shadow-2xl">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold mb-8 text-center">3. La Piramide dell'Odio</h2>
+                <p class="text-slate-400 mb-12 text-center text-lg">Analizziamo insieme come nasce il pregiudizio. Dove inizia il pericolo?</p>
                 
-                <div id="quiz-container" class="bg-white p-8 rounded-2xl shadow-lg text-left">
-                    <div id="question-text" class="text-lg font-medium mb-6">
-                        Secondo te, quale di queste azioni è alla "base" della piramide, rendendo possibili tutte le altre?
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <p class="text-xl font-medium mb-8">Quale di queste fasi è la più insidiosa perché spesso accettata nel silenzio?</p>
+                    <div class="grid gap-4">
+                        <button onclick="checkQuiz(this, false)" class="text-left p-5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-transparent transition">La violenza fisica</button>
+                        <button onclick="checkQuiz(this, true)" class="text-left p-5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-transparent transition">I piccoli pregiudizi e le battute offensive</button>
+                        <button onclick="checkQuiz(this, false)" class="text-left p-5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-transparent transition">Le leggi discriminanti</button>
                     </div>
-                    <div class="space-y-4">
-                        <button onclick="handleAnswer(this, false)" class="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-blue-500 transition">A. La creazione di leggi che escludono alcuni gruppi.</button>
-                        <button onclick="handleAnswer(this, true)" class="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-blue-500 transition">B. L'accettazione di pregiudizi, stereotipi e battute offensive.</button>
-                        <button onclick="handleAnswer(this, false)" class="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-blue-500 transition">C. L'uso della violenza fisica.</button>
-                    </div>
-                    <div id="feedback" class="mt-6 hidden p-4 rounded-xl"></div>
+                    <div id="quiz-feedback" class="mt-8 p-6 rounded-xl hidden border"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 4: Educazione Civica -->
-        <section id="civica" class="mb-20">
-            <div class="flex items-center space-x-3 mb-8">
-                <div class="bg-emerald-100 p-2 rounded-lg text-emerald-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        <!-- Cittadinanza -->
+        <section id="civica" class="mb-24 scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-10">
+                <div class="bg-emerald-600 p-3 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
                 </div>
-                <h2 class="text-3xl font-bold">4. Dal Passato al Presente</h2>
+                <h2 class="text-4xl font-bold">4. Essere Cittadini Oggi</h2>
             </div>
             <div class="grid md:grid-cols-2 gap-12">
                 <div class="space-y-6">
-                    <h3 class="text-2xl font-bold text-slate-800">Cittadinanza e Responsabilità</h3>
-                    <p class="text-slate-600 leading-relaxed">
-                        L'articolo 3 della nostra Costituzione dice che tutti i cittadini hanno <strong>pari dignità sociale</strong>. La memoria non serve solo a ricordare il passato, ma a proteggere questi diritti oggi.
-                    </p>
-                    <ul class="space-y-4">
-                        <li class="flex items-start space-x-3">
-                            <span class="bg-emerald-500 text-white p-1 rounded-full text-xs mt-1">✓</span>
-                            <span><strong>Riconoscere i segnali:</strong> Saper identificare oggi discorsi d'odio o bullismo.</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="bg-emerald-500 text-white p-1 rounded-full text-xs mt-1">✓</span>
-                            <span><strong>Scelta individuale:</strong> Capire che non essere indifferenti è una scelta che spetta a ciascuno di noi.</span>
-                        </li>
-                    </ul>
+                    <h3 class="text-2xl font-bold">Responsabilità individuale</h3>
+                    <p class="text-slate-600 text-lg">La Costituzione Italiana nasce proprio per garantire che l'orrore del passato non si ripeta. Ricordare significa proteggere i diritti di tutti, ogni giorno.</p>
                 </div>
-                <div class="bg-emerald-50 p-8 rounded-2xl border border-emerald-100">
-                    <h4 class="font-bold mb-4">Attività di Discussione</h4>
-                    <p class="text-sm text-slate-700 mb-6 italic">"Se i testimoni diretti stanno scomparendo, chi porterà avanti la loro storia?"</p>
-                    <textarea class="w-full p-4 rounded-xl border border-emerald-200 h-32 mb-4" placeholder="Scrivi qui una tua breve riflessione..."></textarea>
-                    <button class="bg-emerald-600 text-white px-6 py-2 rounded-lg text-sm font-bold w-full">Salva la tua voce</button>
+                <div class="bg-emerald-50 p-10 rounded-[2.5rem] border border-emerald-100">
+                    <h4 class="font-bold text-xl mb-6">Spazio di Riflessione</h4>
+                    <p class="text-sm text-emerald-800 mb-4 font-medium italic">"Se dovessi spiegare a un tuo amico perché è importante ricordare oggi, cosa scriveresti?"</p>
+                    <textarea id="reflection" class="w-full p-6 rounded-2xl border-2 border-emerald-200 h-44 focus:ring-4 focus:ring-emerald-200 outline-none transition" placeholder="Le tue parole..."></textarea>
+                    <button onclick="saveReflection()" class="mt-6 w-full bg-emerald-600 text-white py-4 rounded-xl font-bold hover:bg-emerald-700 transition shadow-lg">Salva nel Diario della Classe</button>
+                    <p id="success-msg" class="text-center text-emerald-700 mt-4 font-bold hidden animate-bounce">Riflessione salvata con successo!</p>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-slate-900 text-slate-400 py-12 px-4 border-t border-slate-800">
-        <div class="container mx-auto text-center">
-            <p class="mb-4">Memoria Viva - Un progetto didattico per le scuole medie.</p>
-            <div class="text-xs space-x-4">
-                <span>Materiali per Docenti</span>
-                <span>Bibliografia</span>
-                <span>Contatti</span>
-            </div>
+    <footer class="bg-slate-900 text-slate-500 py-16 text-center">
+        <div class="container mx-auto">
+            <p class="font-bold text-white mb-2">Memoria Viva</p>
+            <p class="text-sm">Progetto educativo per le Scuole Secondarie di Primo Grado.</p>
         </div>
     </footer>
 
     <script>
-        function handleAnswer(button, isCorrect) {
-            const feedback = document.getElementById('feedback');
-            feedback.classList.remove('hidden', 'bg-red-50', 'bg-green-50', 'text-red-700', 'text-green-700');
-            
-            // Reset colors of all buttons
-            const buttons = button.parentNode.querySelectorAll('button');
-            buttons.forEach(btn => {
-                btn.classList.remove('border-blue-500', 'bg-blue-50');
-                btn.classList.add('border-slate-100');
-            });
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
 
-            if (isCorrect) {
-                button.classList.add('border-green-500', 'bg-green-50');
-                feedback.classList.add('bg-green-50', 'text-green-700');
-                feedback.innerHTML = "<strong>Esatto!</strong> Tutto comincia dai piccoli pregiudizi accettati in silenzio. Se non fermiamo la base della piramide, il resto diventa possibile.";
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function checkQuiz(btn, isCorrect) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-900/50', 'text-emerald-300', 'border-emerald-700', 'bg-rose-900/50', 'text-rose-300', 'border-rose-700');
+            
+            if(isCorrect) {
+                feedback.classList.add('bg-emerald-900/50', 'text-emerald-300', 'border-emerald-700');
+                feedback.innerHTML = "<strong>Giusto!</strong> È proprio dai piccoli pregiudizi quotidiani che l'odio inizia a salire la piramide. Se fermiamo la base, fermiamo tutto.";
             } else {
-                button.classList.add('border-red-500', 'bg-red-50');
-                feedback.classList.add('bg-red-50', 'text-red-700');
-                feedback.innerHTML = "<strong>Rifletti ancora:</strong> Questa è una fase avanzata. Prova a pensare a cosa succede <em>prima</em> che si arrivi alla violenza o alle leggi.";
+                feedback.classList.add('bg-rose-900/50', 'text-rose-300', 'border-rose-700');
+                feedback.innerHTML = "<strong>Rifletti:</strong> Questa è una fase più avanzata. Prova a pensare a cosa accade <em>molto prima</em> della violenza fisica.";
             }
             feedback.classList.remove('hidden');
+        }
+
+        function saveReflection() {
+            const val = document.getElementById('reflection').value;
+            if(val.trim().length > 10) {
+                document.getElementById('success-msg').classList.remove('hidden');
+                setTimeout(() => document.getElementById('success-msg').classList.add('hidden'), 4000);
+            }
+        }
+
+        // Chiudi modale cliccando fuori
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal(event.target.id);
+            }
         }
     </script>
 </body>
